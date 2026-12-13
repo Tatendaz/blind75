@@ -13,7 +13,8 @@ Each solved problem gets its own pull request that adds a log in [`logs/`](logs/
 1. Talk through the approach, then the complexity (then code, if any).
 2. Copy [`logs/TEMPLATE.md`](logs/TEMPLATE.md) to `logs/NNN-problem-slug.md`, where `NNN` is the problem's number in this list (for example `logs/003-two-sum.md`).
 3. Fill in the date solved and link the log in the problem's row, and bump the solved count above.
-4. Open a PR. CI runs `python scripts/check_progress.py` and the tests, then the PR is merged.
+4. Add the two docs entries the PR gate needs, named after the branch: for branch `log/003-two-sum`, add `docs/features/YYYY-MM-DD-003-two-sum.md` and `docs/summaries/YYYY-MM-DD-003-two-sum.md` (the `log/` prefix is dropped).
+5. Open a PR. CI runs `python scripts/check_progress.py`, the tests and the docs gate, then the PR is merged.
 
 ## Progress
 

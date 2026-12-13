@@ -22,7 +22,29 @@ ROW_RE = re.compile(r"^\|\s*(\d+)\s*\|(.*)\|\s*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOG_LINK_RE = re.compile(r"^\[[^\]]*\]\((logs/[^)\s]+\.md)\)$")
 COUNT_RE = re.compile(r"\*\*Solved:\s*(\d+)\s*/\s*(\d+)\*\*")
-REQUIRED_SECTIONS = ("## My approach", "## Complexity", "## Hints needed", "## Feedback")
+REQUIRED_SECTIONS = ("My approach", "Complexity", "Hints needed", "Feedback")
+FENCE_RE = re.compile(r"^\s*(```|~~~)")
+HEADING_RE = re.compile(r"^##\s+(.+?)\s*#*\s*$")
+
+
+def section_headings(text: str) -> set[str]:
+    """Return the level-2 Markdown headings that sit outside fenced code blocks."""
+    headings: set[str] = set()
+    fence: str | None = None
+    for line in text.splitlines():
+        fm = FENCE_RE.match(line)
+        if fm:
+            marker = fm.group(1)
+            if fence is None:
+                fence = marker
+            elif marker == fence:
+                fence = None
+            continue
+        if fence is None:
+            hm = HEADING_RE.match(line)
+            if hm:
+                headings.add(hm.group(1))
+    return headings
 
 
 def check(root: Path) -> list[str]:
@@ -68,10 +90,10 @@ def check(root: Path) -> list[str]:
         if not path.is_file():
             errors.append(f"row {num}: {rel} does not exist")
             continue
-        text = path.read_text(encoding="utf-8")
+        headings = section_headings(path.read_text(encoding="utf-8"))
         for section in REQUIRED_SECTIONS:
-            if section not in text:
-                errors.append(f"{rel}: missing section '{section}'")
+            if section not in headings:
+                errors.append(f"{rel}: missing section '## {section}'")
 
     if sorted(numbers) != list(range(1, TOTAL + 1)):
         errors.append(f"README should number problems 1 to {TOTAL} exactly once; found {len(numbers)} rows")

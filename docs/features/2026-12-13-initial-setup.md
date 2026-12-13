@@ -15,7 +15,7 @@ I'm working through Blind 75 one problem a day to prepare for forward deployed e
 - `scripts/check_progress.py`: checks that every solved row has a date and an existing log with the required sections, that every log is linked, and that the solved count is right.
 - `tests/test_check_progress.py`: tests for the check.
 - `.github/workflows/progress.yml`: runs the check and tests on every PR and push to main.
-- `.github/workflows/pr-gate.yml`: the docs and tests gate used across my repos.
+- `.github/workflows/pr-gate.yml`: the docs and tests gate used across my repos. Docs entries must be named exactly `YYYY-MM-DD-<branch slug>.md`, and a `log/` branch prefix is dropped from the slug.
 
 ## Notes
 No problem is logged yet. Two Sum (row 3) is the first one in progress.

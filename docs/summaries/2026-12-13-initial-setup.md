@@ -11,6 +11,8 @@
 - Added the log template, the progress check script and its tests (15 passing locally).
 - Added CI: a progress workflow and the shared PR gate.
 
+- Addressed CodeRabbit's review: exact docs-file matching, slug passed through env, read-only workflow permissions, headings checked outside code fences, test fixtures independent of live progress.
+
 ## Decisions
 - Logs are named `logs/NNN-slug.md`, where NNN is the row number in the README, so they sort in study order.
 - Code in a log is optional, because most problems are talked through on a phone first.
