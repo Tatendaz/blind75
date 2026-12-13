@@ -5,7 +5,7 @@ My Blind 75 practice for coding interviews (forward deployed engineer and SRE/in
 Each solved problem gets its own pull request that adds a log in [`logs/`](logs/) and fills in its row below. The log records my approach in my own words, the time and space complexity, any hints I needed, and feedback. Code is optional: most problems are talked through first.
 
 <!-- progress:start -->
-**Solved: 0 / 75**
+**Solved: 1 / 75**
 <!-- progress:end -->
 
 ## How a problem gets logged
@@ -24,7 +24,7 @@ Each solved problem gets its own pull request that adds a log in [`logs/`](logs/
 |---|---|---|---|---|
 | 1 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | 217 | | |
 | 2 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | 242 | | |
-| 3 | [Two Sum](https://leetcode.com/problems/two-sum/) | 1 | | |
+| 3 | [Two Sum](https://leetcode.com/problems/two-sum/) | 1 | 2026-12-14 | [log](logs/003-two-sum.md) |
 | 4 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | 49 | | |
 | 5 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | 347 | | |
 | 6 | [Encode and Decode Strings](https://leetcode.com/problems/encode-and-decode-strings/) | 271 | | |

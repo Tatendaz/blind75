@@ -153,3 +153,32 @@ def test_main_exit_codes(repo, capsys):
     assert "progress OK" in capsys.readouterr().out
     mark_two_sum(repo)
     assert main(["x", str(repo)]) == 1
+
+
+def test_closing_hashes_need_whitespace():
+    assert "Feedback" in section_headings("## Feedback\n")
+    assert "Feedback" in section_headings("## Feedback #\n")
+    assert "Feedback" in section_headings("## Feedback ##  \n")
+    assert "Feedback" not in section_headings("## Feedback#\n")
+    assert "C#" in section_headings("## C#\n")
+
+
+def test_shorter_fence_inside_longer_fence_stays_code():
+    text = "````\n```\n## Not a heading\n```\n````\n## Feedback\n"
+    headings = section_headings(text)
+    assert "Not a heading" not in headings
+    assert "Feedback" in headings
+
+
+def test_fence_closes_only_with_same_character():
+    text = "~~~\n```\n## Inside\n~~~\n## Outside\n"
+    headings = section_headings(text)
+    assert "Inside" not in headings
+    assert "Outside" in headings
+
+
+def test_fence_line_with_text_does_not_close():
+    text = "```\n``` not a close\n## Inside\n```\n## Outside\n"
+    headings = section_headings(text)
+    assert "Inside" not in headings
+    assert "Outside" in headings

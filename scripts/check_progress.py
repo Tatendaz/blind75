@@ -23,21 +23,23 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOG_LINK_RE = re.compile(r"^\[[^\]]*\]\((logs/[^)\s]+\.md)\)$")
 COUNT_RE = re.compile(r"\*\*Solved:\s*(\d+)\s*/\s*(\d+)\*\*")
 REQUIRED_SECTIONS = ("My approach", "Complexity", "Hints needed", "Feedback")
-FENCE_RE = re.compile(r"^\s*(```|~~~)")
-HEADING_RE = re.compile(r"^##\s+(.+?)\s*#*\s*$")
+FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+HEADING_RE = re.compile(r"^##[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$")
 
 
 def section_headings(text: str) -> set[str]:
     """Return the level-2 Markdown headings that sit outside fenced code blocks."""
     headings: set[str] = set()
-    fence: str | None = None
+    fence: str | None = None  # the opening delimiter, e.g. "```" or "~~~~"
     for line in text.splitlines():
         fm = FENCE_RE.match(line)
-        if fm:
-            marker = fm.group(1)
-            if fence is None:
-                fence = marker
-            elif marker == fence:
+        if fence is None:
+            if fm and not (fm.group(1)[0] == "`" and "`" in fm.group(2)):
+                fence = fm.group(1)
+                continue
+        else:
+            # A closing fence uses the same character, is at least as long, and has nothing after it.
+            if fm and fm.group(1)[0] == fence[0] and len(fm.group(1)) >= len(fence) and not fm.group(2).strip():
                 fence = None
             continue
         if fence is None:
